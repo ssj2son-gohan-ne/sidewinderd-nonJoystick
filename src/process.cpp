@@ -19,6 +19,21 @@
 
 #include "process.hpp"
 
+namespace {
+
+void makeDirectories(const std::string &path, mode_t mode) {
+	std::string current;
+	for (char c : path) {
+		if (c == '/' && !current.empty()) {
+			mkdir(current.c_str(), mode);
+		}
+		current += c;
+	}
+	mkdir(current.c_str(), mode);
+}
+
+}
+
 /* constants */
 constexpr auto version =	"0.4.4";
 constexpr auto wait =		1;
@@ -172,7 +187,7 @@ int Process::createWorkdir(std::string directory, bool isEncrypted) {
 	// creating sidewinderd directory
 	if (directory.empty()) {
 		workdir.append("/sidewinderd");
-		mkdir(workdir.c_str(), S_IRWXU);
+		makeDirectories(workdir, S_IRWXU);
 	}
 
 	if (chdir(workdir.c_str())) {

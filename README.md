@@ -29,7 +29,7 @@ with the manual installation from source:
 1. Install the following dependencies. Please refer to your specific Linux
 distribution, as package names might differ.
 
-  * cmake 2.8.8 (make)
+  * cmake 3.16 (make)
   * libconfig 1.4.9
   * tinyxml2 2.2.0
   * libudev 210
@@ -62,8 +62,7 @@ Enable and start Sidewinder daemon:
     systemctl enable sidewinderd.service
     systemctl start sidewinderd.service
 
-Configure `/etc/sidewinderd.conf` according to your needs. Please change the
-user, as the default user is root.
+Configure `/etc/sidewinderd.conf` according to your needs. 
 
 You can now use your gaming peripheral! Please note, that there is no graphical
 user interface. Some LEDs might light up, letting you know, that Sidewinder

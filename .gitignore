@@ -1,2 +1,5 @@
-build
+build/*
 CMakeLists.txt.user
+
+# This is to keep to build folder
+!.gitkeep
