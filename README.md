@@ -34,6 +34,9 @@ distribution, as package names might differ.
   * tinyxml2 2.2.0
   * libudev 210
 
+  Ubuntu 26.04
+  sudo apt install cmake libconfig-dev libudev-dev libtinyxml-dev libconfig++11 libconfig++-dev libtinyxml2-dev
+
 2. Create a build directory in the toplevel directory:
 
     ```
